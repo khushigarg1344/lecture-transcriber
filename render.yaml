@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: lecture-transcriber
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: WHISPER_MODEL_NAME
+        value: tiny
+      - key: HF_HOME
+        value: /tmp/huggingface

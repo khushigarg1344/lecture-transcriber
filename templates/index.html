@@ -87,6 +87,10 @@
       background-color: #F7FAFC;
     }
 
+    textarea.hindi-text {
+      font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+    }
+
     .copy-btn, .download-btn {
       margin: 5px 5px 15px 0;
       background-color: #7ED6DF;
@@ -202,24 +206,31 @@
     {% endif %}
 
     {% if transcript %}
-      <h2>Transcript</h2>
+      <h2>{% if roman_transcript %}Transcript (Hindi script){% else %}Transcript{% endif %}</h2>
       <button class="copy-btn" onclick="copyText('transcript')">Copy</button>
       <button class="download-btn" onclick="downloadText('transcript')">Download</button>
-      <textarea id="transcript" rows="10">{{ transcript | safe }}</textarea>
+      <textarea id="transcript" rows="10" class="{% if roman_transcript %}hindi-text{% endif %}">{{ transcript | safe }}</textarea>
+
+      {% if roman_transcript %}
+        <h2>Romanized Hindi</h2>
+        <button class="copy-btn" onclick="copyText('roman-transcript')">Copy</button>
+        <button class="download-btn" onclick="downloadText('roman-transcript')">Download</button>
+        <textarea id="roman-transcript" rows="10">{{ roman_transcript | safe }}</textarea>
+      {% endif %}
     {% endif %}
 
     {% if summary %}
       <h2>Summary</h2>
       <button class="copy-btn" onclick="copyText('summary')">Copy</button>
       <button class="download-btn" onclick="downloadText('summary')">Download</button>
-      <textarea id="summary" rows="6">{{ summary | safe }}</textarea>
+      <textarea id="summary" rows="6" class="{% if roman_transcript %}hindi-text{% endif %}">{{ summary | safe }}</textarea>
     {% endif %}
 
     {% if keywords %}
       <h2>Keywords</h2>
       <button class="copy-btn" onclick="copyText('keywords')">Copy</button>
       <button class="download-btn" onclick="downloadText('keywords')">Download</button>
-      <textarea id="keywords" rows="3">{{ keywords | join(', ') }}</textarea>
+      <textarea id="keywords" rows="3" class="{% if roman_transcript %}hindi-text{% endif %}">{{ keywords | join(', ') }}</textarea>
     {% endif %}
 
     {% if flashcards %}

@@ -678,6 +678,7 @@ def download_youtube_audio(url, output_dir=None):
             "retries": 2,
             "fragment_retries": 2,
             "socket_timeout": 20,
+            "js_runtimes": {"deno": {}},
             "postprocessors": [{
                 "key": "FFmpegExtractAudio",
                 "preferredcodec": "mp3",
@@ -702,10 +703,21 @@ def download_youtube_audio(url, output_dir=None):
         except (yt_dlp.utils.DownloadError, OSError) as exc:
             last_error = exc
             print(f"Download attempt {attempt} failed: {exc!r}")
+            error_text = str(exc).lower()
+            if any(term in error_text for term in (
+                "429", "too many requests", "403", "forbidden"
+            )):
+                break
             if attempt < attempts:
                 time.sleep(2 * attempt)
 
     error_text = str(last_error).lower()
+    if "429" in error_text or "too many requests" in error_text:
+        raise RuntimeError(
+            "YouTube rate-limited this server. Wait and try again later, "
+            "or upload the audio/video file directly."
+        ) from last_error
+
     if any(term in error_text for term in (
         "getaddrinfo failed", "failed to resolve", "name resolution",
         "temporary failure in name resolution", "dns"
@@ -718,9 +730,9 @@ def download_youtube_audio(url, output_dir=None):
 
     if "403" in error_text or "forbidden" in error_text:
         raise RuntimeError(
-            "YouTube refused the media download (HTTP 403). "
-            "Check that the video is accessible and update yt-dlp. "
-            "You can also upload the file directly."
+            "YouTube refused this server's download request (HTTP 403). "
+            "Try a publicly accessible video later, or upload the audio/video "
+            "file directly."
         ) from last_error
 
     raise RuntimeError(

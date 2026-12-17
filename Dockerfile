@@ -7,7 +7,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg libgomp1 \
+    && apt-get install -y --no-install-recommends ca-certificates curl ffmpeg libgomp1 unzip \
+    && curl -fsSL https://deno.land/install.sh -o /tmp/install-deno.sh \
+    && DENO_INSTALL=/usr/local sh /tmp/install-deno.sh v2.3.7 \
+    && deno --version \
+    && rm /tmp/install-deno.sh \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

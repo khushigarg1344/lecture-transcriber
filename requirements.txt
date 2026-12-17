@@ -2,5 +2,5 @@ Flask==3.1.0
 SpeechRecognition
 faster-whisper==1.2.1
 indic-transliteration==2.3.82
-yt-dlp==2026.10.26
+yt-dlp[default]==2026.10.26
 gunicorn==23.0.0
